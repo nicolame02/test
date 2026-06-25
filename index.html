@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaStreamSourceNode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <span style="font-size:14px;font-weight:500">
+        <span class="status-dot" id="sdot"></span>MediaStreamSourceNode
+      </span>
+      <button class="btn" id="micbtn" onclick="toggleMic()">Attiva microfono</button>
+    </div>
+    <p style="font-size:12px;color:var(--color-text-tertiary);margin:0" id="micstatus">Il browser chiederà il permesso al click</p>
+  </div>
+
+  <!-- VU meter -->
+  <div class="panel" id="vu-panel" style="opacity:.4;pointer-events:none">
+    <div class="sec">Volume meter (RMS)</div>
+    <div class="vu-wrap">
+      <span class="lbl" style="min-width:60px">sinistra</span>
+      <div class="vu-bar-bg"><div class="vu-bar" id="vuL"></div></div>
+      <span class="vu-db" id="dbL">—</span>
+    </div>
+    <div class="vu-wrap">
+      <span class="lbl" style="min-width:60px">destra</span>
+      <div class="vu-bar-bg"><div class="vu-bar" id="vuR"></div></div>
+      <span class="vu-db" id="dbR">—</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="lbl">Gain microfono</span>
+      <input type="range" min="0" max="300" value="100" step="1" id="micgain" style="flex:1" oninput="setMicGain(+this.value)">
+      <span class="val" id="mgv">100%</span>
+    </div>
+  </div>
+
+  <!-- Visualizzatore -->
+  <div class="panel" id="viz-panel" style="opacity:.4;pointer-events:none">
+    <div class="tab-row">
+      <button class="tab sel" onclick="setVizMode('wave',this)">Waveform</button>
+      <button class="tab" onclick="setVizMode('fft',this)">Spettro FFT</button>
+    </div>
+    <canvas id="vizcv" style="height:100px"></canvas>
+  </div>
+
+  <!-- Registrazione -->
+  <div class="panel" id="rec-panel" style="opacity:.4;pointer-events:none">
+    <div class="sec">Registrazione (MediaRecorder)</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn" id="recbtn" onclick="toggleRec()">Avvia registrazione</button>
+      <span style="font-size:12px;color:var(--color-text-tertiary)" id="rectime">00:00</span>
+    </div>
+    <div id="recordings"></div>
+  </div>
+
+  <!-- Codice -->
+  <div class="panel">
+    <div class="sec">Codice</div>
+    <div class="code" id="code"><span class="c">// attiva il microfono per vedere il codice generato</span></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
